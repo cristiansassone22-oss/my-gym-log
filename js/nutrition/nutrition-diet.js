@@ -14,6 +14,8 @@ const nutritionDietPanel = `
   <div class="exerciseBody">
    <details id="nutritionDiet">
     <summary>La mia dieta</summary>
+    ${nutritionPlanPanel}
+    <h3>Documenti della dieta</h3>
     <form id="nutritionDietForm">
      <label for="nutritionDietFiles">Scegli il PDF o le foto della dieta</label>
      <input id="nutritionDietFiles" type="file" accept="${Object.keys(dietFileTypes).map(ext=>"."+ext).join(",")}" multiple required>
@@ -57,6 +59,7 @@ async function withDietDocuments(mode, operation){
 }
 
 function initNutritionDiet(){
+ initNutritionPlan();
  const panel = document.getElementById("nutritionDiet");
  const form = document.getElementById("nutritionDietForm");
  const input = document.getElementById("nutritionDietFiles");

@@ -1611,3 +1611,92 @@ input:focus{
 #foodResults .foodInfo{
  display:block;
 }
+
+.nutritionPlan{
+ margin:14px 0 18px;
+}
+
+.nutritionPlanDays{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(82px,1fr));
+ gap:6px;
+ margin:12px 0 18px;
+}
+
+.nutritionPlanDays button{
+ min-height:44px;
+ padding:6px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ color:var(--text);
+ background:var(--card);
+ font:inherit;
+ cursor:pointer;
+}
+
+.nutritionPlanDays button[aria-pressed="true"]{
+ border-color:var(--blue);
+ background:var(--card2);
+ font-weight:700;
+}
+
+.nutritionPlanMeal{
+ margin:10px 0;
+ padding:10px;
+ border:1px solid var(--border);
+ border-radius:12px;
+}
+
+.nutritionPlanMeal h4{
+ margin:0 0 5px;
+}
+
+.nutritionPlanMeal ul{
+ list-style:none;
+ padding:0;
+ margin:0;
+}
+
+.nutritionPlanMeal li{
+ padding:5px 0;
+}
+
+.nutritionPlanFood{
+ display:flex;
+ justify-content:space-between;
+ align-items:baseline;
+ gap:10px;
+}
+
+.nutritionPlanFood strong{
+ flex-shrink:0;
+}
+
+.nutritionPlanAlternatives{
+ margin:5px 0 0;
+ padding-left:8px;
+ border-left:2px solid var(--border);
+}
+
+.nutritionPlanNote,
+.nutritionPlanMeal p{
+ margin:6px 0 0;
+ color:var(--muted);
+}
+
+.nutritionPlanImport{
+ margin-top:12px;
+}
+
+#nutritionPlanForm{
+ margin-top:8px;
+}
+
+#nutritionPlanFile{
+ display:block;
+ margin:8px 0;
+}
+
+#nutritionPlanStatus:empty{
+ display:none;
+}
