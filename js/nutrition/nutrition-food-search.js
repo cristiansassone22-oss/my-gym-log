@@ -102,14 +102,14 @@ function updateFoodResults(meal){
  list.scrollTop = 0;
 }
 
-function openCustomFoodForm(meal, initialName){
+function openCustomFoodForm(meal, initialName, {onSave, onBack, day = nutritionSelectedDate} = {}){
  const content = document.getElementById("content");
 
  content.innerHTML = `
   <div class="titleBox">
    <small>NUTRIZIONE</small>
    <h2>Inserisci alimento manualmente</h2>
-   <p>${nutritionMeals[meal]} · ${nutritionDateLabel(nutritionSelectedDate)}</p>
+   <p>${nutritionMeals[meal]} · ${nutritionDateLabel(day)}</p>
   </div>
   <div class="exercise">
    <form id="customFoodForm" class="exerciseBody">
@@ -124,7 +124,7 @@ function openCustomFoodForm(meal, initialName){
      `).join("")}
     </div>
     <button class="backupButton" type="submit">Salva nel catalogo</button>
-    <button id="customFoodBack" class="backupButton" type="button">Torna alla ricerca</button>
+    <button id="customFoodBack" class="backupButton" type="button">${onBack ? "Torna alla giornata" : "Torna alla ricerca"}</button>
    </form>
   </div>
  `;
@@ -133,7 +133,7 @@ function openCustomFoodForm(meal, initialName){
  const nameInput = document.getElementById("customFoodName");
  nameInput.value = initialName;
  nameInput.addEventListener("input", ()=>nameInput.setCustomValidity(""));
- document.getElementById("customFoodBack").addEventListener("click", ()=>openFoodSearch(meal));
+ document.getElementById("customFoodBack").addEventListener("click", onBack ?? (()=>openFoodSearch(meal)));
 
  form.addEventListener("submit", event=>{
   event.preventDefault();
@@ -166,7 +166,11 @@ function openCustomFoodForm(meal, initialName){
    return;
   }
 
-  selectNutritionFood(food.id, meal);
+  if(onSave){
+   onSave(food);
+  }else{
+   selectNutritionFood(food.id, meal);
+  }
   toast("Alimento salvato nel catalogo ✓");
  });
 

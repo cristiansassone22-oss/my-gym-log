@@ -6,6 +6,7 @@ const nutritionMeals = {
  colazione: "☕ Colazione",
  spuntino1: "🥤 Spuntino",
  pranzo: "🍝 Pranzo",
+ spuntino2: "🍎 Merenda",
  cena: "🍽 Cena"
 };
 
@@ -92,14 +93,18 @@ function openNutrition(day = nutritionSelectedDate ?? nutritionDateKey()){
    </div>
   </div>
 
+  <button type="button" class="nutritionDietEntry" id="openNutritionDiet">
+   <span class="nutritionMealPhoto" aria-hidden="true"></span>
+   <span><strong>La mia dieta</strong><small>Pasti, porzioni e alternative</small></span>
+   <span class="nutritionDietEntryArrow" aria-hidden="true">›</span>
+  </button>
+
   <div class="exercise">
    <div class="exerciseBody">
     <h3>Totale giornata</h3>
     ${renderNutritionTargets(totals)}
    </div>
   </div>
-
-  ${nutritionDietPanel}
 
   ${Object.entries(nutritionMeals).map(([meal, label])=>`
    <div class="exercise">
@@ -145,7 +150,7 @@ function openNutrition(day = nutritionSelectedDate ?? nutritionDateKey()){
 
  document.getElementById("nutritionToday").addEventListener("click", ()=>openNutrition(today));
  document.getElementById("nutritionTargetsForm").addEventListener("submit", saveNutritionTargets);
- initNutritionDiet();
+ document.getElementById("openNutritionDiet").addEventListener("click", openNutritionDiet);
  window.scrollTo(0, 0);
 }
 
@@ -246,9 +251,9 @@ function renderNutritionEntries(entries){
  }).join("")}</ul>`;
 }
 
-function saveNutritionPortion(food, meal, grams, day = nutritionSelectedDate ?? nutritionDateKey()){
+function buildNutritionPortion(food, meal, grams, day){
  const factor = grams / 100;
- const entry = {
+ return {
   date: new Date().toISOString(),
   day,
   foodId: food.id,
@@ -260,6 +265,10 @@ function saveNutritionPortion(food, meal, grams, day = nutritionSelectedDate ?? 
   carbs: food.per100g.carbs * factor,
   fat: food.per100g.fat * factor
  };
+}
+
+function saveNutritionPortion(food, meal, grams, day = nutritionSelectedDate ?? nutritionDateKey()){
+ const entry = buildNutritionPortion(food, meal, grams, day);
  const log = readNutritionLog();
 
  if(Array.isArray(log)){

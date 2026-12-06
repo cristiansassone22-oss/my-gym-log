@@ -42,6 +42,7 @@ function validateNutritionPlan(plan){
 
 function initNutritionPlan(){
  const section = document.getElementById("nutritionPlanContent");
+ const title = document.getElementById("nutritionPlanTitle");
  const form = document.getElementById("nutritionPlanForm");
  const input = document.getElementById("nutritionPlanFile");
  const status = document.getElementById("nutritionPlanStatus");
@@ -56,6 +57,7 @@ function initNutritionPlan(){
  }
 
  function render(){
+  title.textContent = plan?.title ?? "Il tuo piano alimentare";
   importLabel.textContent = plan ? "Cambia piano dei pasti" : "Importa piano dei pasti";
 
   if(!plan){
@@ -64,9 +66,9 @@ function initNutritionPlan(){
   }
 
   const day = plan.days[selectedPlanDay - 1] ?? plan.days[0];
+  const scrollLeft = section.querySelector(".nutritionPlanDays")?.scrollLeft ?? 0;
 
   section.innerHTML = `
-   <h3>${escapeEditValue(plan.title)}</h3>
    <div class="nutritionPlanDays" role="group" aria-label="Giorni del piano">
     ${plan.days.map(item=>`
      <button type="button" data-plan-day="${item.number}" aria-pressed="${item.number === day.number}">
@@ -74,28 +76,23 @@ function initNutritionPlan(){
      </button>
     `).join("")}
    </div>
-   <h3>Giorno ${day.number}</h3>
-   ${Object.entries(nutritionPlanMeals).map(([key, label])=>`
-    <section class="nutritionPlanMeal" data-plan-meal="${key}">
-     <h4>${label}</h4>
-     ${day.meals[key]?.length ? `
-      <ul>${day.meals[key].map(food=>`
-       <li>
-        ${renderNutritionPlanFood(food)}
-        ${food.alternatives?.length ? `
-         <details class="nutritionPlanAlternatives">
-          <summary>Alternative per questa voce</summary>
-          <ul>${food.alternatives.map(option=>`<li>${renderNutritionPlanFood(option)}</li>`).join("")}</ul>
-         </details>
-        ` : ""}
-       </li>
-      `).join("")}</ul>
-     ` : "<p>Questo pasto non è indicato nel piano.</p>"}
-    </section>
-   `).join("")}
+   <div class="nutritionPlanToolTabs" role="group" aria-label="Strumenti della dieta">
+    <button id="openPlanShopping" type="button">Lista della spesa</button>
+    <button id="openPlanRecipes" type="button">Idee per cucinare</button>
+   </div>
+   <div class="nutritionPlanDayHeading">
+    <h3>Giorno ${day.number}</h3>
+    <span>Foto illustrative</span>
+   </div>
+   ${Object.entries(nutritionPlanMeals).map(([key, label])=>renderNutritionPlanMeal(key, label, day.meals[key])).join("")}
+   <button id="reviewPlanDay" type="button" class="backupButton">Hai terminato il giorno ${day.number}?</button>
    ${plan.note ? `<p class="nutritionPlanNote">${escapeEditValue(plan.note)}</p>` : ""}
   `;
 
+  section.querySelector(".nutritionPlanDays").scrollLeft = scrollLeft;
+  section.querySelector("#reviewPlanDay").addEventListener("click",()=>openNutritionPlanLog(day, plan.title));
+  section.querySelector("#openPlanShopping").addEventListener("click",()=>openNutritionPlanTools(plan,"shopping"));
+  section.querySelector("#openPlanRecipes").addEventListener("click",()=>openNutritionPlanTools(plan,"recipes"));
   section.querySelectorAll("[data-plan-day]").forEach(button=>{
    button.addEventListener("click", ()=>{
     selectedPlanDay = Number(button.dataset.planDay);
@@ -140,6 +137,41 @@ function initNutritionPlan(){
  });
 
  render();
+}
+
+function renderNutritionPlanMeal(key, label, foods){
+ const summary = foods?.length
+  ? foods.slice(0, 2).map(food=>food.name).join(" · ")
+  : "Non indicato nel piano";
+
+ const heading = `
+  <span class="nutritionMealPhoto nutritionMealPhoto--${key}" aria-hidden="true"></span>
+  <span class="nutritionPlanMealTitle">
+   <strong>${label}</strong>
+   <span>${escapeEditValue(summary)}</span>
+  </span>
+ `;
+
+ return `
+  <section class="nutritionPlanMeal" data-plan-meal="${key}">
+   ${foods?.length ? `
+    <details class="nutritionPlanMealDetails" ${key === "colazione" ? "open" : ""}>
+     <summary class="nutritionPlanMealHeader">${heading}<span class="nutritionMealChevron" aria-hidden="true">⌄</span></summary>
+     <ul class="nutritionPlanMealList">${foods.map(food=>`
+      <li>
+       ${renderNutritionPlanFood(food)}
+       ${food.alternatives?.length ? `
+        <details class="nutritionPlanAlternatives">
+         <summary>Alternative</summary>
+         <ul>${food.alternatives.map(option=>`<li>${renderNutritionPlanFood(option)}</li>`).join("")}</ul>
+        </details>
+       ` : ""}
+      </li>
+     `).join("")}</ul>
+    </details>
+   ` : `<div class="nutritionPlanMealHeader nutritionPlanMealEmpty">${heading}</div>`}
+  </section>
+ `;
 }
 
 function renderNutritionPlanFood(food){

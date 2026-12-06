@@ -10,31 +10,48 @@ const dietFileTypes = {
 };
 
 const nutritionDietPanel = `
- <div class="exercise">
-  <div class="exerciseBody">
-   <details id="nutritionDiet">
-    <summary>La mia dieta</summary>
-    ${nutritionPlanPanel}
-    <h3>Documenti della dieta</h3>
-    <form id="nutritionDietForm">
-     <label for="nutritionDietFiles">Scegli il PDF o le foto della dieta</label>
-     <input id="nutritionDietFiles" type="file" accept="${Object.keys(dietFileTypes).map(ext=>"."+ext).join(",")}" multiple required>
-     <button class="backupButton" type="submit">Salva dieta</button>
-    </form>
-    <p id="nutritionDietStatus" role="status"></p>
-    <ul id="nutritionDietDocuments"></ul>
-   </details>
-   <dialog id="nutritionDietPreview" class="nutritionDietPreview">
-    <div class="nutritionDietPreviewHeader">
-     <h3 id="nutritionDietPreviewName"></h3>
-     <form method="dialog"><button type="submit" class="backupButton">Chiudi</button></form>
-    </div>
-    <div id="nutritionDietPreviewBody"></div>
-    <a id="nutritionDietDownload" class="backupButton">Scarica il file originale</a>
-   </dialog>
+ <section class="nutritionDietScreen" aria-labelledby="nutritionDietTitle">
+  <button type="button" class="nutritionDietBack" id="nutritionDietBack">‹ Diario alimentare</button>
+  <div class="nutritionDietHero">
+   <div class="nutritionDietHeroCopy">
+    <h2 id="nutritionDietTitle" tabindex="-1">La mia dieta</h2>
+    <p id="nutritionPlanTitle">Il tuo piano alimentare</p>
+   </div>
+   <span class="nutritionMealPhoto" aria-hidden="true"></span>
   </div>
- </div>
+  ${nutritionPlanPanel}
+  <details id="nutritionDiet" class="nutritionDietDocumentsPanel">
+   <summary>Documenti della dieta</summary>
+   <form id="nutritionDietForm">
+    <label for="nutritionDietFiles">Scegli il PDF o le foto della dieta</label>
+    <input id="nutritionDietFiles" type="file" accept="${Object.keys(dietFileTypes).map(ext=>"."+ext).join(",")}" multiple required>
+    <button class="backupButton" type="submit">Salva dieta</button>
+   </form>
+   <p id="nutritionDietStatus" role="status"></p>
+   <ul id="nutritionDietDocuments"></ul>
+  </details>
+  <dialog id="nutritionDietPreview" class="nutritionDietPreview">
+   <div class="nutritionDietPreviewHeader">
+    <h3 id="nutritionDietPreviewName"></h3>
+    <form method="dialog"><button type="submit" class="backupButton">Chiudi</button></form>
+   </div>
+   <div id="nutritionDietPreviewBody"></div>
+   <a id="nutritionDietDownload" class="backupButton">Scarica il file originale</a>
+  </dialog>
+ </section>
 `;
+
+function openNutritionDiet(){
+ const content = document.getElementById("content");
+ content.innerHTML = nutritionDietPanel;
+ document.getElementById("nutritionDietBack").addEventListener("click", ()=>{
+  openNutrition();
+  document.getElementById("openNutritionDiet").focus({preventScroll:true});
+ });
+ initNutritionDiet();
+ window.scrollTo(0, 0);
+ document.getElementById("nutritionDietTitle").focus({preventScroll:true});
+}
 
 async function withDietDocuments(mode, operation){
  const database = await new Promise((resolve, reject)=>{
