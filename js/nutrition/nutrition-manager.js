@@ -84,12 +84,19 @@ function openNutrition(day = nutritionSelectedDate ?? nutritionDateKey()){
  content.innerHTML = `
   <div class="titleBox">
    <small>NUTRIZIONE</small>
-   <h2>🍽 Diario alimentare</h2>
+   <h2>Diario alimentare</h2>
    <div class="nutritionDayControls">
     <button type="button" data-nutrition-day="-1" aria-label="Giorno precedente">‹</button>
     <input id="nutritionDate" type="date" aria-label="Data del diario" value="${day}" max="${today}">
     <button type="button" data-nutrition-day="1" aria-label="Giorno successivo" ${day === today ? "disabled" : ""}>›</button>
     <button type="button" id="nutritionToday" ${day === today ? "disabled" : ""}>Oggi</button>
+   </div>
+  </div>
+
+  <div class="exercise">
+   <div class="exerciseBody">
+    <h3>Totale giornata</h3>
+    ${renderNutritionTargets(totals)}
    </div>
   </div>
 
@@ -99,24 +106,22 @@ function openNutrition(day = nutritionSelectedDate ?? nutritionDateKey()){
    <span class="nutritionDietEntryArrow" aria-hidden="true">›</span>
   </button>
 
-  <div class="exercise">
-   <div class="exerciseBody">
-    <h3>Totale giornata</h3>
-    ${renderNutritionTargets(totals)}
-   </div>
-  </div>
-
-  ${Object.entries(nutritionMeals).map(([meal, label])=>`
-   <div class="exercise">
+  <h3 class="nutritionDayMealsHeading">Pasti registrati</h3>
+  ${Object.entries(nutritionMeals).map(([meal,label])=>{
+   const foods = dayFoods.filter(food=>food.meal === meal);
+   const kcal = foods.reduce((sum,food)=>sum + (Number(food.kcal ?? food.calories) || 0),0);
+   return `<div class="exercise nutritionMealCard">
     <div class="exerciseBody">
-     <h3>${label}</h3>
-     ${renderNutritionEntries(dayFoods.filter(food=>food.meal === meal))}
-     <button class="backupButton" type="button" onclick="openFoodSearch('${meal}')">
-      ➕ Aggiungi alimento
-     </button>
+     <div class="nutritionMealRow">
+      <div><h3>${label}</h3>
+       <small>${foods.length ? nutritionNumber.format(kcal) + " kcal" : "Da compilare"}</small>
+      </div>
+      <button class="backupButton nutritionMealAdd" type="button" aria-label="Aggiungi alimento a ${label}" onclick="openFoodSearch('${meal}')">+</button>
+     </div>
+     ${foods.length ? renderNutritionEntries(foods) : ""}
     </div>
-   </div>
-  `).join("")}
+   </div>`;
+  }).join("")}
 
   ${otherFoods.length ? `
    <div class="exercise"><div class="exerciseBody">

@@ -2144,3 +2144,261 @@ main:has(.nutritionDietScreen) > .tabs{
  margin-top:14px;
  padding-top:12px;
 }
+
+.progressDashboard{
+ --progress-surface:#232b25;
+ --progress-edge:#3b4b40;
+ --progress-muted:#b2bfb4;
+ --progress-accent:#d1e4b7;
+}
+
+.progressHero{
+ padding:16px;
+ margin-bottom:13px;
+ border-radius:22px;
+ background:#d9e3ca;
+ color:#1e2a20;
+}
+
+.progressHero h2{
+ margin:0;
+ font-size:clamp(28px,7vw,46px);
+ line-height:1;
+ letter-spacing:-.045em;
+}
+
+.progressHero p{
+ margin:8px 0 0;
+ color:#394b37;
+}
+
+.progressPeriods{
+ display:flex;
+ gap:6px;
+}
+
+.progressPeriods button,
+.progressTimeline button,
+.progressLink,
+.progressLegacyBack{
+ min-height:44px;
+ border:1px solid var(--progress-edge,#3b4b40);
+ border-radius:12px;
+ background:var(--progress-surface,#232b25);
+ color:var(--text);
+ font:inherit;
+ cursor:pointer;
+}
+
+.progressPeriods button{
+ flex:1;
+ padding:6px;
+}
+
+.progressPeriods button[aria-pressed="true"]{
+ background:var(--progress-accent);
+ color:#1d3020;
+ border-color:var(--progress-accent);
+ font-weight:750;
+}
+
+.progressRange,
+.progressSubtle{
+ color:var(--progress-muted);
+ font-size:13px;
+}
+
+.progressRange{
+ margin:8px 0 10px;
+}
+
+.progressSummary,
+.progressDailyGrid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+
+.progressSummary section,
+.progressCard{
+ border:1px solid var(--progress-edge);
+ border-radius:16px;
+ background:var(--progress-surface);
+ padding:12px;
+}
+
+.progressCard{
+ margin-top:10px;
+}
+
+.progressSummary h3,
+.progressCard h3,
+.progressDailyGrid h4{
+ margin:0 0 6px;
+}
+
+.progressSummary h3,
+.progressDailyGrid h4{
+ color:var(--progress-accent);
+ font-size:15px;
+}
+
+.progressSummary strong{
+ font-size:clamp(16px,4vw,25px);
+ line-height:1.2;
+}
+
+.progressSummary p,
+.progressDailyGrid p{
+ margin:5px 0;
+ color:var(--progress-muted);
+ font-size:13px;
+}
+
+.progressTimeline{
+ display:grid;
+ grid-template-columns:repeat(var(--progress-days),minmax(44px,1fr));
+ gap:4px;
+ overflow-x:auto;
+ overscroll-behavior-x:contain;
+ padding:4px 2px 6px;
+}
+
+.progressTimeline button{
+ display:grid;
+ grid-template-rows:60px auto auto;
+ justify-items:center;
+ gap:5px;
+ padding:5px 0;
+ background:#171e19;
+ color:var(--progress-muted);
+ font-size:11px;
+}
+
+.progressTimeline button[aria-pressed="true"]{
+ border-color:var(--progress-accent);
+ color:var(--progress-accent);
+ font-weight:700;
+}
+
+.progressBarTrack{
+ display:flex;
+ align-items:end;
+ justify-content:center;
+ width:100%;
+ height:100%;
+}
+
+.progressBar{
+ width:58%;
+ border-radius:4px 4px 0 0;
+ background:#93b68c;
+}
+
+.progressTimeline button[aria-pressed="true"] .progressBar{
+ background:var(--progress-accent);
+}
+
+.progressNutrition{
+ display:grid;
+ gap:7px;
+ margin:7px 0;
+ padding:0;
+ list-style:none;
+}
+
+.progressNutrition li > div{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:4px 8px;
+}
+
+.progressNutrition strong{
+ font-variant-numeric:tabular-nums;
+}
+
+.progressNutrition small{
+ color:var(--progress-muted);
+}
+
+.progressNutrition progress{
+ display:block;
+ width:100%;
+ height:7px;
+ margin:4px 0;
+ appearance:none;
+ border:0;
+ border-radius:8px;
+ overflow:hidden;
+ background:#171e19;
+ accent-color:#a6c798;
+}
+
+
+.progressNutrition progress::-webkit-progress-bar{
+ background:#171e19;
+}
+
+.progressNutrition progress::-webkit-progress-value{
+ background:#a6c798;
+}
+
+.progressNutrition progress::-moz-progress-bar{
+ background:#a6c798;
+}
+
+.progressDailyGrid{
+ margin-top:12px;
+}
+
+.progressSession{
+ margin:8px 0;
+}
+
+.progressSession summary{
+ color:var(--progress-accent);
+ cursor:pointer;
+ min-height:34px;
+}
+
+.progressSession ul{
+ margin:0 0 8px;
+ padding:0;
+ list-style:none;
+}
+
+.progressSession li{
+ margin:6px 0;
+ overflow-wrap:anywhere;
+}
+
+.progressSession li span{
+ display:block;
+ color:var(--progress-muted);
+ font-size:13px;
+}
+
+.progressLink,
+.progressLegacyBack{
+ padding:5px 10px;
+ margin-top:10px;
+}
+
+@media(max-width:520px){
+ .progressDailyGrid{
+  grid-template-columns:1fr;
+  gap:15px;
+ }
+
+ .progressDailyGrid > div + div{
+  border-top:1px solid var(--progress-edge);
+  padding-top:12px;
+ }
+}
+
+.progressDateControls input[type="date"]{
+ -webkit-appearance:none;
+ appearance:none;
+ max-width:100%;
+}

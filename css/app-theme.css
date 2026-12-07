@@ -1,0 +1,143 @@
+:root {
+ --bg: #111914;
+ --card: #202b23;
+ --card2: #2b3a2f;
+ --border: #3b5040;
+ --text: #f0f3e8;
+ --muted: #b6c8b7;
+ --blue: #d3e6bc;
+ --green: #a4ca9e;
+ --surface: #172219;
+ --on-sage: #172417;
+ color-scheme: dark;
+}
+body { background:var(--bg); color:var(--text); }
+body > header { padding:18px 18px 0; }
+body > header h1 { font-size:12px; letter-spacing:.12em; color:var(--muted); }
+body > main { padding-top:5px; }
+main:not(:has(.trainingHeading)) > .tabs { display:none; }
+.tabs { grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0; }
+.tabs button { text-transform:none; min-height:44px; margin:0; }
+.tabs button.active, .save {
+ background:var(--blue);
+ color:var(--on-sage);
+ border-color:var(--blue);
+ box-shadow:none;
+}
+.save { font-size:15px; text-transform:none; letter-spacing:0; }
+.titleBox, .progressHero {
+ padding:7px 0 10px;
+ background:none;
+ border:0;
+ box-shadow:none;
+ color:var(--text);
+ margin-bottom:8px;
+}
+.titleBox small { display:none; }
+.titleBox h2, .progressHero h2, .nutritionPlanToolHeading h2 {
+ color:var(--text);
+ font-size:clamp(25px,7vw,34px);
+ letter-spacing:-.04em;
+ margin:0 0 5px;
+}
+.progressHero p, .titleBox p { color:var(--muted); }
+.trainingHeading { padding:4px 0 0; }
+.mobileNav { background:#151f18; border-top:1px solid var(--border); }
+.mobileNav button { color:var(--muted); padding:7px 2px; min-width:0; }
+.mobileNav button.active { background:var(--card2); color:var(--blue); }
+.exercise, .titleBox .nutritionDayControls, .historySession, .moreWeight,
+.foodCard, .nutritionPlanMeal, .nutritionPlanToolCard {
+ background:var(--card);
+ border-color:var(--border);
+ box-shadow:none;
+}
+input, textarea, select {
+ background:var(--surface);
+ color:var(--text);
+ border-color:var(--border);
+}
+input[type="date"] { min-width:0; max-width:100%; appearance:none; }
+.exerciseHeader { padding:13px 13px 8px; align-items:center; }
+.exerciseThumb { width:52px; height:52px; border-radius:11px; background:#e9ede5; }
+.prescription, .lastCard small { color:var(--muted); }
+.lastCard, .workSet, .nutritionDayControls button, .foodMacro, .exerciseAction {
+ background:var(--surface);
+ border-color:var(--border);
+}
+.lastCard { margin:4px 12px 8px; }
+.exerciseActions { margin:10px 12px; }
+.exerciseActions button, .favoriteButton, .backupButton, .moreMenu button {
+ background:var(--card2);
+ border-color:var(--border);
+ color:var(--text);
+ box-shadow:none;
+}
+.workSetValue input, .set input { background:var(--surface); color:var(--text); border-color:var(--border); }
+.workSetCheck { background:var(--surface); border-color:var(--border); color:var(--muted); }
+.workSetCheck.done { background:var(--blue); color:var(--on-sage); }
+#timerOverlay { background:transparent; pointer-events:none; align-items:flex-end; padding:0 12px max(160px,17vh); }
+.timerPanel {
+ width:min(430px,100%); background:var(--blue); color:var(--on-sage);
+ border:1px solid var(--blue); border-radius:16px; padding:10px; text-align:left;
+ box-shadow:0 4px 12px #0005; pointer-events:auto;
+}
+.timerLabel,.timerBig { color:var(--on-sage); font-size:18px; margin:0; }
+.timerControls { margin-top:7px; }
+.timerControls button,.timerControls .timerStop {
+ background:#aac39f; color:var(--on-sage); border-color:#9eb995; padding:7px;
+}
+.historyFilters { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+.historyFilters button { background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:10px; min-height:44px; }
+.historyFilters button[aria-pressed="true"] { background:var(--blue); color:var(--on-sage); }
+.historyMonth { margin:14px 0 8px; font-size:16px; text-transform:capitalize; }
+.historySession { border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:8px; }
+.historySession summary { display:flex; justify-content:space-between; align-items:center; gap:8px; list-style:none; cursor:pointer; }
+.historySession summary::-webkit-details-marker { display:none; }
+.historySession summary::after { content:"›"; color:var(--muted); }
+.historySession[open] summary::after { content:"⌄"; }
+.historySession time,.historySession span,.moreWeight span { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+.historySession ul { padding:0; margin:10px 0 0; list-style:none; }
+.historySession li { padding:6px 0; border-top:1px solid var(--border); }
+.historySession li span { overflow-wrap:anywhere; }
+.progressSummary { gap:8px; }
+.progressWatchWeb { margin-top:10px; }
+.progressWatchWeb p { margin-bottom:0; }
+.nutritionMealCard { margin-bottom:8px; }
+.nutritionMealCard .exerciseBody { padding:10px 12px; }
+.nutritionMealRow { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.nutritionMealRow h3 { font-size:16px; }
+.nutritionMealRow small { color:var(--muted); }
+.nutritionMealAdd { width:44px; min-height:44px; margin:0; padding:0; flex-shrink:0; font-size:24px; }
+.nutritionDayMealsHeading { margin:14px 0 9px; font-size:17px; }
+.moreWeight {
+ width:100%; padding:16px; border:1px solid var(--border); border-radius:16px;
+ text-align:left; color:var(--text); cursor:pointer; margin-bottom:12px;
+}
+.moreWeight strong { display:block; margin-top:5px; font-size:24px; }
+.moreMenu button { text-align:left; }
+main:has(.trainingHeading) { display:flex; flex-direction:column; }
+main:has(.trainingHeading) #content { display:contents; }
+main:has(.trainingHeading) .tabs { order:1; }
+main:has(.trainingHeading) #content > .exercise { order:2; }
+.mobileNav { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.mobileNav button span { font-size:18px; font-family:system-ui; line-height:1.15; }
+#timerOverlay { backdrop-filter:none; -webkit-backdrop-filter:none; }
+.newSets { padding:0 12px; }
+.newSetRow { grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 36px; gap:5px; }
+.newSetRow input,.newSetRow input[type="number"] { background:var(--surface); color:var(--text); border-color:var(--border); min-width:0; }
+.setCheck { background:var(--surface); color:var(--muted); border-color:var(--border); }
+.setCheck.completed { background:var(--blue); color:var(--on-sage); }
+.exerciseActions button { text-overflow:ellipsis; min-width:0; white-space:nowrap; padding-inline:4px; font-size:12px; }
+.nutritionShoppingList li,.nutritionPlanDays button,.nutritionPlanToolTabs button { border-color:var(--border); }
+
+.tabs { background:transparent; }
+.newSetRow { display:grid; align-items:center; margin:4px 0; }
+.newSetRow > span { text-align:center; font-size:12px; color:var(--muted); }
+.newSetRow input,.newSetRow input[type="number"] { height:42px; padding:6px; text-align:center; }
+.setCheck { min-height:36px; border:1px solid var(--border); border-radius:9px; font-size:17px; }
+.exercise .prescription { background:var(--surface); }
+.nutritionDietEntry { background:var(--blue); border-color:var(--blue); color:var(--on-sage); }
+.nutritionDietEntry strong,.nutritionDietEntry small,.nutritionDietEntry .nutritionDietEntryArrow { color:var(--on-sage); }
+.nutritionTargets summary { color:var(--blue); }
+.progressWatchWeb { border:1px solid var(--border); background:var(--card); padding:12px; border-radius:14px; }
+.progressWatchWeb h3 { margin:0; }

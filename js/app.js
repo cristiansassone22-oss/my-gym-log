@@ -336,166 +336,17 @@ function toggleWorkSet(btn){
 /* RENDER */
 
 function render(){
-
- const workout=workouts[currentDay];
-
- const content=
- document.getElementById("content");
-
- content.innerHTML=`
-
- <div class="titleBox">
-
-  <small>ALLENAMENTO</small>
-
-  <h2>${workout.title}</h2>
-
-  <p>${workout.subtitle}</p>
-
- </div>
-
- `;
-
-
- workout.exercises.forEach((ex,i)=>{
-
-  const last=
-  getLastWeight(ex.name);
-
-  let sets="";
-
-
-  for(let s=0;s<ex.sets;s++){
-
-   sets+=`
-
-   <div class="set">
-
-    <span>S${s+1}</span>
-
-    <input
-     type="number"
-     step="0.5"
-     inputmode="decimal"
-     placeholder="Kg"
-     data-ex="${i}"
-     data-set="${s}"
-     data-type="kg"
-    >
-
-    <input
-     type="number"
-     inputmode="numeric"
-     placeholder="Rip."
-     data-ex="${i}"
-     data-set="${s}"
-     data-type="reps"
-    >
-
-   </div>
-
-   `;
-
-  }
-
-
-  content.innerHTML+=`
-
-  <div class="exercise">
-
-   <div class="exerciseHeader">
-
-    <img
-     class="exerciseThumb"
-     src="${ex.gif || ex.photo}"
-     alt="${ex.name}"
-     loading="lazy"
-    >
-
-    <div class="exerciseTitle">
-
-     <div class="exerciseNameRow">
-
-      <h3>${ex.name}</h3>
-
-      <button
-       class="favoriteButton ${isFavorite(currentDay, ex.name) ? 'active' : ''}"
-       onclick="toggleFavorite('${currentDay}','${ex.name}',this)"
-      >
-       ${isFavorite(currentDay, ex.name) ? '★' : '☆'}
-      </button>
-
-     </div>
-
-     <div class="prescription">
-      ${ex.prescription}
-     </div>
-
-    </div>
-
-   </div>
-
-
-   <div class="lastCard">
-
-    <small>ULTIMO CARICO</small>
-
-    <strong>
-     ${
-      last
-      ? last+" kg"
-      : "-"
-     }
-    </strong>
-
-   </div>
-
-
-   ${sets}
-
-
-   <div class="exerciseActions">
-
-    <button
-     class="actionHistory"
-     onclick="showExerciseHistory('${ex.name}','${currentDay}')"
-    >
-     📈
-    </button>
-
-    <button
-     class="actionNote"
-     onclick="openExerciseNote('${currentDay}','${ex.name}')"
-    >
-     📝
-    </button>
-
-    <button
-     class="actionTimer"
-     onclick="startTimer(${ex.rest})"
-    >
-     ⏱ ${ex.rest}
-    </button>
-
-    <button
-     class="actionLast"
-     onclick="useLast(${i},${last || 0})"
-    >
-     ↻
-    </button>
-
-   </div>
-
-   </div>
-
+ const workout = workouts[currentDay];
+ const content = document.getElementById("content");
+ content.innerHTML = `
+  <div class="titleBox trainingHeading">
+   <h2>Allenamento</h2>
+   <p>${workout.subtitle}</p>
   </div>
-
-  `;
-
- });
-
- restoreWorkoutDraft(content, currentDay, workout.exercises);
-
+  ${workout.exercises.map((exercise,index)=>
+   renderExerciseCard(exercise,index,getLastWeight(exercise.name))).join("")}
+ `;
+ restoreWorkoutDraft(content,currentDay,workout.exercises);
 }
 
 
@@ -661,6 +512,7 @@ function saveWorkout(){
 
  const workout = workouts[currentDay];
  const startedAt = getDraftWorkout()[currentDay]?.startedAt ?? Date.now();
+ const completedSets = getCompletedSets()[currentDay];
 
  const session={
   date:new Date().toISOString(),
@@ -698,7 +550,8 @@ function saveWorkout(){
 
    data.sets.push({
     kg,
-    reps
+    reps,
+    completed: completedSets?.[exercise.name]?.includes(s) || false
    });
 
   }
@@ -769,96 +622,10 @@ function toast(text){
 
 
 function showHistory(){
-
- const history =
- JSON.parse(
-  localStorage.getItem("gymHistory") || "[]"
- );
-
- const content =
- document.getElementById("content");
-
- document.querySelectorAll(".tabs button")
- .forEach(b=>b.classList.remove("active"));
-
- if(!history.length){
-
-  content.innerHTML = `
-   <div class="titleBox">
-    <small>STORICO</small>
-    <h2>Allenamenti salvati</h2>
-    <p>Nessun allenamento registrato.</p>
-   </div>
-  `;
-
-  return;
- }
-
- let html = `
-  <div class="titleBox">
-   <small>STORICO</small>
-   <h2>Allenamenti salvati</h2>
-   <p>${history.length} sessioni registrate</p>
-  </div>
- `;
-
- history.forEach(session=>{
-
-  const date =
-  new Date(session.date)
-  .toLocaleString("it-IT",{
-   dateStyle:"medium",
-   timeStyle:"short"
-  });
-
-  html += `
-   <div class="exercise">
-    <div class="exerciseBody">
-     <div class="exerciseTop">
-      <h3>Giorno ${session.day}</h3>
-      <div class="prescription">${date}</div>
-     </div>
-  `;
-
-  session.exercises.forEach(ex=>{
-
-   const sets = ex.sets
-   .filter(s=>s.kg || s.reps)
-   .map(s=>`${s.kg || "-"} kg × ${s.reps || "-"}`)
-   .join(" • ");
-
-   if(sets){
-
-    html += `
-     <div style="
-      margin-top:12px;
-      padding-top:12px;
-      border-top:1px solid #2a3241;
-     ">
-      <strong>${ex.name}</strong>
-      <div style="
-       margin-top:5px;
-       color:#949eae;
-       font-size:13px;
-       line-height:1.6;
-      ">
-       ${sets}
-      </div>
-     </div>
-    `;
-
-   }
-
-  });
-
-  html += `
-    </div>
-   </div>
-  `;
-
- });
-
- content.innerHTML = html;
+ const content = document.getElementById("content");
+ const history = JSON.parse(localStorage.getItem("gymHistory") || "[]");
+ document.querySelectorAll(".tabs button.active").forEach(button=>button.classList.remove("active"));
+ renderGymHistory(content,history);
 }
 
 
@@ -3363,13 +3130,17 @@ function showMoreMenu(){
  document.getElementById("content");
 
 
+ const latestWeight = getWeights()[0];
+ const latestWeightValue = Number(latestWeight?.kg);
  content.innerHTML=`
 
- <div class="titleBox">
-  <small>ALTRO</small>
-  <h2>⚙️ Strumenti</h2>
-  <p>Gestione e impostazioni</p>
- </div>
+ <div class="titleBox"><h2>Altro</h2><p>Profilo e dati</p></div>
+ <button type="button" class="moreWeight" onclick="showWeight()">
+  Peso corporeo
+  <strong>${latestWeightValue > 0 ? `${nutritionNumber.format(latestWeightValue)} kg` : "Aggiungi peso"}</strong>
+  ${latestWeightValue > 0 ? '<span>Apri andamento ›</span>' : ""}
+ </button>
+ <h3 class="nutritionDayMealsHeading">Gestione dati</h3>
 
 
  <div class="exercise">
@@ -3386,8 +3157,8 @@ function showMoreMenu(){
    </button>
 
 
-   <button onclick="showWeight()">
-    ⚖️ Peso corporeo
+   <button onclick="generateProPDF()">
+    📄 Report PDF
    </button>
 
   </div>

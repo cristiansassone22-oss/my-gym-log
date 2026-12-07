@@ -6,6 +6,16 @@ function storeDraftWorkout(draft){
  localStorage.setItem("draftWorkout", JSON.stringify(draft));
 }
 
+function startWorkoutDraft(day){
+ const draft = getDraftWorkout();
+ const dayDraft = draft[day] ??= {};
+
+ if(!dayDraft.startedAt){
+  dayDraft.startedAt = Date.now();
+  storeDraftWorkout(draft);
+ }
+}
+
 function saveDraftValue(day, exercise, set, type, value){
  const draft = getDraftWorkout();
  const dayDraft = draft[day] ??= {};
@@ -50,4 +60,8 @@ function clearWorkoutDraft(day, exercises){
    localStorage.removeItem("draftWorkout");
   }
  }
+
+ const completedSets = getCompletedSets();
+ delete completedSets[day];
+ saveCompletedSets(completedSets);
 }
