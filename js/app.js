@@ -2414,6 +2414,15 @@ function showBackup(){
    </label>
 
 
+   <section class="healthTransfer">
+    <h3>Copia completa per iPhone</h3>
+    <p>Include storico, scheda in corso, diario, obiettivi, alimenti personali, piano e documenti.</p>
+    <button class="backupButton" onclick="exportCompleteGymBackup()">Esporta copia completa</button>
+    <label class="backupButton importLabel">
+     Importa copia completa
+     <input type="file" accept=".json,application/json" onchange="importCompleteGymBackup(this)" hidden>
+    </label>
+   </section>
   </div>
 
  </div>

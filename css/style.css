@@ -2138,3 +2138,9 @@ main:has(.nutritionDietScreen) > .tabs{
 .nutritionRecipeSteps li{
  margin-top:5px;
 }
+
+.healthTransfer{
+ border-top:1px solid #3b4b40;
+ margin-top:14px;
+ padding-top:12px;
+}
