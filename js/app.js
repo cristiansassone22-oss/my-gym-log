@@ -2340,11 +2340,33 @@ function importBackup(event){
    REPORT PDF
 ========================= */
 
-function generatePDFReport(){
+let gymPdfLoading;
 
- const {
-  jsPDF
- } = window.jspdf;
+function loadGymPdf(){
+ if(window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+ if(!gymPdfLoading){
+  gymPdfLoading = new Promise((resolve,reject)=>{
+   const script = document.createElement("script");
+   script.src = document.querySelector('meta[name="gym-pdf-library"]').content;
+   script.onload = ()=>{
+    if(window.jspdf?.jsPDF) resolve(window.jspdf.jsPDF);
+    else reject(new Error("Libreria PDF non disponibile"));
+   };
+   script.onerror = ()=>reject(new Error("Impossibile caricare la libreria PDF"));
+   document.head.append(script);
+  }).catch(error=>{
+   gymPdfLoading = undefined;
+   console.error(error);
+   toast("Impossibile caricare il PDF. Riprova.");
+  });
+ }
+ return gymPdfLoading;
+}
+
+async function generatePDFReport(){
+
+ const jsPDF = await loadGymPdf();
+ if(!jsPDF) return;
 
 
  const doc =
@@ -2727,11 +2749,10 @@ function saveBodyWeight(){
    REPORT PDF PRO
 ========================= */
 
-function generateProPDF(){
+async function generateProPDF(){
 
- const {
-  jsPDF
- } = window.jspdf;
+ const jsPDF = await loadGymPdf();
+ if(!jsPDF) return;
 
 
  const doc =

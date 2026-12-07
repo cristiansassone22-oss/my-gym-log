@@ -81,6 +81,7 @@ function renderExerciseCard(ex, i, last){
 
    <img
     class="exerciseThumb"
+    loading="${i === 0 ? "eager" : "lazy"}" decoding="async"
     src="${ex.gif || ex.photo}"
     alt="${ex.name}"
    >
